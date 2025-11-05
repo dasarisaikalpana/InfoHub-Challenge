@@ -1,0 +1,411 @@
+:root {
+  --max: 1100px;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --secondary: #8b5cf6;
+  --accent: #10b981;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --light: #f8fafc;
+  --dark: #1e293b;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+  --bg-white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.app-root {
+  max-width: var(--max);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+header {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 100%;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-xl);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0 30px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: white;
+  padding: 8px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-lg);
+}
+
+.tab {
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.tab:hover {
+  color: var(--primary);
+  background: #f1f5f9;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+main {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input, select, button {
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+input, select {
+  outline: none;
+  color: var(--text-primary);
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+button {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.control-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.status {
+  margin-top: 30px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.status > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error {
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 2px solid #fecaca;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.loading {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.weather-card, .currency-card, .quote-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  border: 1px solid var(--border-color);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.card-title {
+  color: var(--text-primary);
+  margin-top: 0;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.quote-text {
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  padding: 20px;
+  font-weight: 500;
+  position: relative;
+}
+
+.quote-text::before {
+  content: '"';
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0.3;
+  position: absolute;
+  top: -10px;
+  left: 0;
+  font-family: Georgia, serif;
+}
+
+footer {
+  margin-top: 30px;
+  color: white;
+  font-size: 14px;
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+  font-weight: 400;
+}
+
+.temperature {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 20px 0;
+  line-height: 1;
+}
+
+.condition {
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.humidity {
+  background: #f0f9ff;
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: inline-block;
+  font-weight: 600;
+  color: var(--primary);
+  border: 2px solid #bae6fd;
+  font-size: 1rem;
+}
+
+.currency-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.currency-item {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.currency-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.currency-item:nth-child(2) {
+  border-left-color: var(--secondary);
+}
+
+.currency-item > span {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.currency-value {
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.currency-rate {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .app-root { max-width: 95vw; }
+  main { padding: 32px; }
+}
+
+@media (max-width: 768px) {
+  body { padding: 12px; }
+  header { padding: 28px 20px; }
+  header h1 { font-size: 2rem; }
+  .muted { font-size: 14px; }
+  .tabs { gap: 8px; margin: 20px 0 25px 0; }
+  .tab { padding: 10px 20px; font-size: 14px; }
+  .control-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .control-row > * { width: 100%; }
+  main { padding: 24px; min-height: auto; }
+  .weather-card, .currency-card, .quote-card { 
+    max-width: 100%; 
+    padding: 24px;
+  }
+  .temperature { font-size: 3rem; }
+  .currency-value { font-size: 1.5rem; }
+  .card-title { font-size: 1.25rem; }
+  .quote-text { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 8px; }
+  header { padding: 20px 16px; }
+  header h1 { font-size: 1.75rem; }
+  input, select, button { font-size: 15px; padding: 12px 20px; }
+  main { padding: 20px; }
+  .temperature { font-size: 2.5rem; }
+  .currency-value { font-size: 1.3rem; }
+  .currency-item { padding: 16px; }
+  .quote-text::before { font-size: 2.5rem; }
+}
